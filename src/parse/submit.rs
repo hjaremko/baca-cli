@@ -59,11 +59,7 @@ impl Submit {
             })
             .collect::<Vec<_>>();
         ans.reverse();
-        if ans.is_empty() {
-            None
-        } else {
-            Some(ans)
-        }
+        if ans.is_empty() { None } else { Some(ans) }
     }
 
     fn find_name_and_status_indices(raw_test_data: &[String]) -> (usize, usize, usize) {

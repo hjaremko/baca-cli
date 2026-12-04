@@ -1,6 +1,6 @@
 use crate::api::baca_api::BacaApi;
-use crate::command::details::Details;
 use crate::command::Command;
+use crate::command::details::Details;
 use crate::error::{Error, Result};
 use crate::model::Submit;
 use crate::workspace::{ConfigObject, ConnectionConfig, Workspace};

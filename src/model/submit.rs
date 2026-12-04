@@ -1,5 +1,5 @@
-use crate::model::submit_status::SubmitStatus;
 use crate::model::TestResults;
+use crate::model::submit_status::SubmitStatus;
 use colored::*;
 
 #[derive(Debug, PartialEq, Clone, Default)]

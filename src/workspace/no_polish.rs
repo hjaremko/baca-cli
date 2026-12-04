@@ -30,7 +30,7 @@ where
 #[cfg(test)]
 mod tests {
     use super::*;
-    use mockall::{predicate, Predicate};
+    use mockall::{Predicate, predicate};
 
     fn make_input_file(content: &str, name: &str) -> PathBuf {
         let filepath = std::env::temp_dir().join(format!("test-input-{}.cpp", name));
@@ -48,10 +48,12 @@ mod tests {
         let actual_filepath = make_polishless_file(input_file).unwrap();
 
         assert!(predicate::path::exists().eval(&actual_filepath));
-        assert!(predicate::path::eq_file(&actual_filepath)
-            .utf8()
-            .unwrap()
-            .eval(expected));
+        assert!(
+            predicate::path::eq_file(&actual_filepath)
+                .utf8()
+                .unwrap()
+                .eval(expected)
+        );
     }
 
     #[test]
@@ -63,10 +65,12 @@ mod tests {
         let actual_filepath = make_polishless_file(input_file).unwrap();
 
         assert!(predicate::path::exists().eval(&actual_filepath));
-        assert!(predicate::path::eq_file(&actual_filepath)
-            .utf8()
-            .unwrap()
-            .eval(expected));
+        assert!(
+            predicate::path::eq_file(&actual_filepath)
+                .utf8()
+                .unwrap()
+                .eval(expected)
+        );
     }
 
     #[test]
@@ -78,9 +82,11 @@ mod tests {
         let actual_filepath = make_polishless_file(input_file).unwrap();
 
         assert!(predicate::path::exists().eval(&actual_filepath));
-        assert!(predicate::path::eq_file(&actual_filepath)
-            .utf8()
-            .unwrap()
-            .eval(expected));
+        assert!(
+            predicate::path::eq_file(&actual_filepath)
+                .utf8()
+                .unwrap()
+                .eval(expected)
+        );
     }
 }

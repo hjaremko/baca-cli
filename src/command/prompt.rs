@@ -1,7 +1,7 @@
 use crate::error;
 use crate::model::Tasks;
-use dialoguer::theme::ColorfulTheme;
 use dialoguer::Select;
+use dialoguer::theme::ColorfulTheme;
 #[cfg(test)]
 use mockall::{automock, predicate::*};
 use tracing::info;

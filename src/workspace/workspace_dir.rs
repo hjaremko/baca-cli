@@ -125,8 +125,8 @@ pub(crate) mod tests {
     use crate::workspace::ConnectionConfig;
     use assert_fs::TempDir;
 
-    pub fn make_temp_workspace(
-    ) -> std::result::Result<(TempDir, WorkspacePaths, WorkspaceDir), Box<dyn std::error::Error>>
+    pub fn make_temp_workspace()
+    -> std::result::Result<(TempDir, WorkspacePaths, WorkspaceDir), Box<dyn std::error::Error>>
     {
         let temp_dir = assert_fs::TempDir::new()?;
         let mock_paths = WorkspacePaths::_with_root(temp_dir.path());

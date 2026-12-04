@@ -1,7 +1,7 @@
 use crate::api;
 use crate::api::baca_api::BacaApi;
-use crate::command::prompt::{Input, Password, Prompt};
 use crate::command::Command;
+use crate::command::prompt::{Input, Password, Prompt};
 use crate::update::BacaRelease;
 use crate::workspace::{ConfigObject, Workspace};
 use crate::{error, workspace};

@@ -1,5 +1,5 @@
 use crate::error;
-use std::fs::{read, File};
+use std::fs::{File, read};
 use std::io::{Error, ErrorKind, Write};
 use std::path::Path;
 
@@ -18,8 +18,8 @@ fn zip_file_impl(path: &Path) -> Result<&Path, Error> {
     let buf = File::create("source.zip")?;
     let mut zip = zip::ZipWriter::new(buf);
 
-    let options =
-        zip::write::FileOptions::default().compression_method(zip::CompressionMethod::DEFLATE);
+    let options = zip::write::SimpleFileOptions::default()
+        .compression_method(zip::CompressionMethod::Deflated);
     zip.start_file(filename, options)?;
     zip.write_all(source.as_ref())?;
     zip.finish()?;

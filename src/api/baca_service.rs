@@ -1,6 +1,6 @@
+use crate::api::Request;
 use crate::api::baca_api::BacaApi;
 use crate::api::details::EMPTY_RESPONSE;
-use crate::api::Request;
 use crate::error::{Error, Result};
 use crate::model::{Language, Results, Submit, Task, Tasks};
 use crate::parse::from_baca_output::FromBacaOutput;

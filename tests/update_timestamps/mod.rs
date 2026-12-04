@@ -73,8 +73,8 @@ fn update_check_error_if_invalid_repo() -> Result<(), Box<dyn std::error::Error>
 
 #[test]
 #[ignore]
-fn forced_update_check_should_be_triggered_despite_timestamp(
-) -> Result<(), Box<dyn std::error::Error>> {
+fn forced_update_check_should_be_triggered_despite_timestamp()
+-> Result<(), Box<dyn std::error::Error>> {
     let (login, pass, host) = get_baca_credentials();
     let temp = assert_fs::TempDir::new()?;
 

@@ -2,7 +2,7 @@ use crate::api::baca_api::BacaApi;
 use crate::cli::SubmitCommands;
 use crate::command::last::Last;
 use crate::command::prompt::Prompt;
-use crate::command::{prompt, Command};
+use crate::command::{Command, prompt};
 use crate::error::{Error, Result};
 use crate::model::Language;
 use crate::workspace::config_editor::ConfigEditor;
@@ -243,8 +243,8 @@ where
 
             format!(
                 "{} as {}",
-                &original_filename,
-                &submit_config
+                original_filename,
+                submit_config
                     .file()
                     .unwrap()
                     .file_name()
@@ -261,7 +261,7 @@ where
         "Submitting {} to task {} ({}).",
         rename.bright_yellow(),
         task.problem_name.bright_green(),
-        task.language.to_string()
+        task.language
     );
 
     if submit_config.no_main {
@@ -326,9 +326,9 @@ mod tests {
     use crate::model;
     use crate::model::{Language, Results, Task, Tasks};
     use crate::workspace::{ConnectionConfig, MockWorkspace};
+    use assert_fs::TempDir;
     use assert_fs::fixture::ChildPath;
     use assert_fs::prelude::*;
-    use assert_fs::TempDir;
     use mockall::predicate::{always, eq};
     use std::fs;
 

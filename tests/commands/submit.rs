@@ -1,6 +1,6 @@
 use crate::util::*;
-use assert_fs::prelude::{FileTouch, PathChild};
 use assert_fs::TempDir;
+use assert_fs::prelude::{FileTouch, PathChild};
 use predicates::prelude::*;
 use std::fs;
 
@@ -245,7 +245,7 @@ fn saved_task_should_be_used() -> Result<(), Box<dyn std::error::Error>> {
         "Java",
         "--save",
     ]);
-    cmd.assert();
+    let _ = cmd.assert();
 
     let mut cmd = set_up_command(&dir)?;
     cmd.arg("submit");
@@ -277,7 +277,7 @@ fn cmd_options_should_override_saved_task() -> Result<(), Box<dyn std::error::Er
         "Java",
         "--save",
     ]);
-    cmd.assert();
+    let _ = cmd.assert();
 
     let mut cmd = set_up_command(&dir)?;
     cmd.args(["submit", "-f", "source.cpp", "-l", "C++", "--no-save"]);
@@ -307,13 +307,13 @@ fn clear_should_remove_saved_config() -> Result<(), Box<dyn std::error::Error>> 
         "Java",
         "--save",
     ]);
-    cmd.assert();
+    let _ = cmd.assert();
 
     assert_submit_config_file_exists(&dir);
 
     let mut cmd = set_up_command(&dir)?;
     cmd.arg("submit").arg("clear");
-    cmd.assert();
+    let _ = cmd.assert();
 
     assert_submit_config_file_does_not_exist(&dir);
     dir.close()?;
@@ -327,7 +327,7 @@ fn clear_on_already_clear_should_do_nothing() -> Result<(), Box<dyn std::error::
     let mut cmd = set_up_command(&dir)?;
 
     cmd.arg("submit").arg("clear");
-    cmd.assert();
+    let _ = cmd.assert();
 
     assert_submit_config_file_does_not_exist(&dir);
     assert_config_file_exists(&dir);
@@ -389,7 +389,7 @@ fn given_absolute_path_should_be_saved() -> Result<(), Box<dyn std::error::Error
         "--save",
     ]);
 
-    cmd.assert();
+    let _ = cmd.assert();
     assert_submit_config_file_exists(&dir);
 
     let submit_config_contents = fs::read_to_string(dir.baca_submit_config_file_path()).unwrap();
@@ -538,8 +538,8 @@ fn when_zipping_renamed_then_zip_renamed() -> Result<(), Box<dyn std::error::Err
 
 #[test]
 #[ignore]
-fn given_already_saved_when_submit_then_do_not_ask_for_save(
-) -> Result<(), Box<dyn std::error::Error>> {
+fn given_already_saved_when_submit_then_do_not_ask_for_save()
+-> Result<(), Box<dyn std::error::Error>> {
     let dir = initialize_correct_workspace()?;
     let mut cmd = set_up_command(&dir)?;
     let input_file = make_input_file_cpp(&dir)?;
@@ -554,7 +554,7 @@ fn given_already_saved_when_submit_then_do_not_ask_for_save(
         input_file.path().to_str().unwrap(),
         "--save",
     ]);
-    cmd.assert();
+    let _ = cmd.assert();
 
     let mut cmd = set_up_command(&dir)?;
     cmd.args(["submit"]);
@@ -567,8 +567,8 @@ fn given_already_saved_when_submit_then_do_not_ask_for_save(
 
 #[test]
 #[ignore]
-fn given_config_edit_when_no_config_saved_then_print_error(
-) -> Result<(), Box<dyn std::error::Error>> {
+fn given_config_edit_when_no_config_saved_then_print_error()
+-> Result<(), Box<dyn std::error::Error>> {
     let dir = initialize_correct_workspace()?;
 
     let mut cmd = set_up_command(&dir)?;

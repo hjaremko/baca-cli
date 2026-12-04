@@ -65,7 +65,7 @@ fn strip_main(content: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use mockall::{predicate, Predicate};
+    use mockall::{Predicate, predicate};
 
     #[test]
     fn no_main_present() {
@@ -393,10 +393,12 @@ int moin(int argc, char** argv)
         let actual_filepath = remove_main(&original_filepath).unwrap();
 
         assert!(predicate::path::exists().eval(&actual_filepath));
-        assert!(predicate::path::eq_file(&actual_filepath)
-            .utf8()
-            .unwrap()
-            .eval(expected));
+        assert!(
+            predicate::path::eq_file(&actual_filepath)
+                .utf8()
+                .unwrap()
+                .eval(expected)
+        );
         assert_eq!(actual_filepath.file_name().unwrap(), "input.cpp");
     }
 }

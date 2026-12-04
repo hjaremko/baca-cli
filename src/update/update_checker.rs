@@ -1,6 +1,6 @@
 use crate::error::{Error, Result};
 use crate::update::update_status::UpdateStatus::{NoUpdates, Update};
-use crate::update::{ReleaseService, UpdateStatus, CURRENT_VERSION};
+use crate::update::{CURRENT_VERSION, ReleaseService, UpdateStatus};
 
 use tracing::{debug, error, info};
 

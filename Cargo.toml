@@ -3,31 +3,31 @@ name = "baca"
 description = "CLI client for the Jagiellonian University's BaCa online judge"
 authors = ["Hubert Jaremko <hjaremko@outlook.com>"]
 version = "0.6.0"
-edition = "2021"
+edition = "2024"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-clap = { version = "4", features = ["derive"] }
-tracing = "0"
-tracing-subscriber = "0"
-reqwest = { version = "0", features = ["blocking", "json", "cookies", "multipart"] }
-dyn-fmt = "0"
-colored = "2"
+clap = { version = "4.6", features = ["derive"] }
+tracing = "0.1"
+tracing-subscriber = "0.3"
+reqwest = { version = "0.13", features = ["blocking", "json", "cookies", "multipart"] }
+dyn-fmt = "0.4"
+colored = "3"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-serde_yaml = "0"
-zip = "0"
-dialoguer = "0"
-time = { version = "0", features = ["serde"] }
-merge = "0"
+serde_yaml = "0.9"
+zip = "9"
+dialoguer = "0.12"
+time = { version = "0.3", features = ["serde"] }
+merge = "0.2"
 regex = "1"
 deunicode = "1"
 
 [dev-dependencies]
-mockall = "0"
+mockall = "0.15"
 assert_cmd = "2"
-predicates = "2"
+predicates = "3"
 assert_fs = "1"
 tempfile = "3"
 

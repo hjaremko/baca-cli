@@ -10,7 +10,7 @@ fn clear_when_init_then_remove_directory() {
     assert!(predicate::path::exists().eval(&dir.path().join(".baca")));
     cmd.arg("-v");
     cmd.arg("clear");
-    cmd.assert();
+    let _ = cmd.assert();
 
     assert!(predicate::path::missing().eval(&dir.path().join(".baca")));
     dir.close().unwrap();

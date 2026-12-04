@@ -1,5 +1,5 @@
 use crate::util::*;
-use predicates::prelude::{predicate, PredicateBooleanExt};
+use predicates::prelude::{PredicateBooleanExt, predicate};
 use std::fs;
 
 #[test]

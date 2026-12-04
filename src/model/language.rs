@@ -1,5 +1,6 @@
 use crate::error;
 use serde::{Deserialize, Serialize};
+use std::fmt;
 use std::str::FromStr;
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
@@ -38,17 +39,17 @@ impl Language {
     }
 }
 
-impl ToString for Language {
-    fn to_string(&self) -> String {
-        match self {
+impl fmt::Display for Language {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        let name = match self {
             Language::Cpp => "C++",
             Language::Java => "Java",
             Language::Bash => "Bash",
             Language::CppWithFileSupport => "C++ with file support",
             Language::Ada => "Ada",
             Language::Unsupported => "Unsupported language",
-        }
-        .to_string()
+        };
+        f.write_str(name)
     }
 }
 

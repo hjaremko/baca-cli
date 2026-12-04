@@ -61,7 +61,6 @@ use mockall::{automock, predicate::*};
 #[cfg_attr(test, automock)]
 pub trait EditorSpawner {
     fn default_editor() -> OsString;
-    fn name(&self) -> &String;
     fn spawn_and_wait(&self, path: &Path) -> io::Result<ExitStatus>;
 }
 
@@ -90,10 +89,6 @@ impl EditorSpawner for Spawner {
         } else {
             "vi".into()
         }
-    }
-
-    fn name(&self) -> &String {
-        &self.name
     }
 
     fn spawn_and_wait(&self, path: &Path) -> io::Result<ExitStatus> {

@@ -102,3 +102,10 @@ impl From<io::Error> for Error {
         Other(e.into())
     }
 }
+
+impl From<dialoguer::Error> for Error {
+    fn from(e: dialoguer::Error) -> Self {
+        error!("{}", e);
+        Other(e.into())
+    }
+}

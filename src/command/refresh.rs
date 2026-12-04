@@ -44,8 +44,10 @@ mod tests {
             .expect_save_config_object()
             .once()
             .withf(|x: &ConnectionConfig| {
-                let mut expected = ConnectionConfig::default();
-                expected.cookie = "ok_cookie".to_string();
+                let expected = ConnectionConfig {
+                    cookie: "ok_cookie".to_string(),
+                    ..Default::default()
+                };
 
                 *x == expected
             })

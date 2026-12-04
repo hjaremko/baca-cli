@@ -5,7 +5,7 @@ use api::baca_service::BacaService;
 use clap::Parser;
 use colored::Colorize;
 use std::env;
-use tracing::{error, info, Level};
+use tracing::{Level, error, info};
 
 mod api;
 mod cli;

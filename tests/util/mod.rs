@@ -1,7 +1,7 @@
 use assert_cmd::Command;
+use assert_fs::TempDir;
 use assert_fs::fixture::ChildPath;
 use assert_fs::prelude::{FileTouch, FileWriteStr, PathChild};
-use assert_fs::TempDir;
 use predicates::prelude::predicate;
 use std::env;
 use std::error::Error;
@@ -58,7 +58,7 @@ pub fn initialize_correct_workspace() -> Result<TempDir, Box<dyn std::error::Err
 
     cmd.arg("init")
         .args(["--host", &host, "-p", &pass, "-l", &login]);
-    cmd.assert();
+    let _ = cmd.assert();
     Ok(dir)
 }
 

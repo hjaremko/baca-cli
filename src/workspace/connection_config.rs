@@ -15,10 +15,6 @@ pub struct ConnectionConfig {
 }
 
 impl ConnectionConfig {
-    pub fn credentials(&self) -> (String, String) {
-        (self.login.clone(), self.password.clone())
-    }
-
     pub fn make_url(&self) -> String {
         format!("https://{}/{}", api::details::SERVER_URL, self.host)
     }

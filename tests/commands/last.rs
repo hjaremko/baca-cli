@@ -1,6 +1,6 @@
 use crate::util::{
-    assert_fails_if_not_initialized, initialize_correct_workspace, set_up_command,
-    BacaDirectoryPaths,
+    BacaDirectoryPaths, assert_fails_if_not_initialized, initialize_correct_workspace,
+    set_up_command,
 };
 use predicates::prelude::*;
 use std::fs;

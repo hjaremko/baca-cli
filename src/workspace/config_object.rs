@@ -1,7 +1,7 @@
 use crate::error::Result;
 use crate::workspace::Workspace;
-use serde::de::DeserializeOwned;
 use serde::Serialize;
+use serde::de::DeserializeOwned;
 use std::fmt::Debug;
 
 pub trait ConfigObject: Serialize + DeserializeOwned + Debug + Sized {

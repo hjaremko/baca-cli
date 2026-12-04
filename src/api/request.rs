@@ -1,4 +1,4 @@
-use reqwest::blocking::{multipart, RequestBuilder, Response};
+use reqwest::blocking::{RequestBuilder, Response, multipart};
 use reqwest::header::{CONTENT_TYPE, COOKIE};
 use tracing::{debug, info};
 
@@ -25,8 +25,7 @@ impl<'a> Request<'a> {
     }
 
     pub fn login(self) -> reqwest::Result<Response> {
-        let (login, pass) = self.connection_config.credentials();
-        let req = self.make_request(RequestType::Login(login, pass));
+        let req = self.make_request(RequestType::Login);
         req.send()
     }
 
@@ -68,7 +67,7 @@ impl<'a> Request<'a> {
 
         let req = self.make_base_request(&post_url).body(payload);
         let req = match req_type {
-            RequestType::Login(_, _) => req,
+            RequestType::Login => req,
             _ => req.header(COOKIE, self.connection_config.make_cookie()),
         };
 

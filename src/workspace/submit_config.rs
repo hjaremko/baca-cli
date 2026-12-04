@@ -158,7 +158,9 @@ mod tests {
         if let Err(e) = result {
             assert!(matches!(e, Error::ReadingConfig(_)), "error = {:?}", e);
         }
-        assert!(predicate::path::missing().eval(mock_paths.config_path::<SubmitConfig>().as_path()));
+        assert!(
+            predicate::path::missing().eval(mock_paths.config_path::<SubmitConfig>().as_path())
+        );
         temp_dir.close().unwrap();
     }
 
@@ -174,7 +176,9 @@ mod tests {
         if let Err(e) = result {
             assert!(matches!(e, Error::WorkspaceNotInitialized));
         }
-        assert!(predicate::path::missing().eval(mock_paths.config_path::<SubmitConfig>().as_path()));
+        assert!(
+            predicate::path::missing().eval(mock_paths.config_path::<SubmitConfig>().as_path())
+        );
         temp_dir.close().unwrap();
     }
 
@@ -210,9 +214,11 @@ mod tests {
         workspace.initialize().unwrap();
         submit_config.save_config(&workspace).unwrap();
         SubmitConfig::remove_config(&workspace).unwrap();
-        assert!(predicate::path::exists()
-            .eval(mock_paths.config_path::<SubmitConfig>().as_path())
-            .not());
+        assert!(
+            predicate::path::exists()
+                .eval(mock_paths.config_path::<SubmitConfig>().as_path())
+                .not()
+        );
         temp_dir.close().unwrap();
     }
 
