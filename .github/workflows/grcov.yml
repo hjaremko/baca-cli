@@ -28,13 +28,12 @@ jobs:
       - name: Cache cargo
         uses: Swatinem/rust-cache@v2
 
+      # Live BaCa tests are #[ignore]d and not run here: the BaCa course
+      # instances they target no longer exist.
       - name: Run tests with coverage
-        run: cargo llvm-cov --all-features --workspace --no-fail-fast --lcov --output-path lcov.info -- --include-ignored
+        run: cargo llvm-cov --all-features --workspace --no-fail-fast --lcov --output-path lcov.info
         env:
-          TEST_BACA_PASSWORD: ${{ secrets.TEST_BACA_PASSWORD }}
-          TEST_BACA_LOGIN: ${{ secrets.TEST_BACA_LOGIN }}
-          TEST_BACA_HOST: ${{ secrets.TEST_BACA_HOST }}
-          AUTH_TOKEN: ${{ secrets.AUTH_TOKEN }}
+          AUTH_TOKEN: ${{ github.token }}
 
       - name: Upload coverage as artifact
         uses: actions/upload-artifact@v7

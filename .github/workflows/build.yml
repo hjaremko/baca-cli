@@ -22,13 +22,12 @@ jobs:
         uses: Swatinem/rust-cache@v2
       - name: Run linter
         run: cargo clippy --all-features --all-targets -- -D warnings
+      # Live BaCa tests are #[ignore]d and not run here: the BaCa course
+      # instances they target no longer exist.
       - name: Run tests
         env:
-          TEST_BACA_PASSWORD: ${{ secrets.TEST_BACA_PASSWORD }}
-          TEST_BACA_LOGIN: ${{ secrets.TEST_BACA_LOGIN }}
-          TEST_BACA_HOST: ${{ secrets.TEST_BACA_HOST }}
-          AUTH_TOKEN: ${{ secrets.AUTH_TOKEN }}
-        run: cargo test -- --include-ignored
+          AUTH_TOKEN: ${{ github.token }}
+        run: cargo test
 
 
   formatting:
